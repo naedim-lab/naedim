@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+*.bat text eol=crlf
+
+*.jpg binary
+*.png binary
+*.webp binary
+*.ttf binary
+*.tflite binary
+*.jar binary
+
+pubspec.lock linguist-generated=true
+flake.lock linguist-generated=true
+apps/companion/lib/l10n/generated/** linguist-generated=true
+apps/companion/lib/l10n/arb/** linguist-generated=true

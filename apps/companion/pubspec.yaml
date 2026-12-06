@@ -1,0 +1,52 @@
+name: naedim
+description: "Companion app for the Naedim white cane"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.3
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  universal_ble: ^2.3.0
+  flutter_tts: ^4.2.5
+  vibration: ^3.2.1
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+  geolocator: ^14.1.1
+  tflite_flutter: ^0.12.1
+  image: ^4.12.0
+  flutter_foreground_task: ^11.0.3
+  camera: ^0.12.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+
+  generate: true
+  uses-material-design: true
+
+  assets:
+    - assets/models/
+
+  fonts:
+    - family: NotoSansKR
+      fonts:
+        - asset: assets/fonts/NotoSansKR.ttf
+    - family: Atkinson
+      fonts:
+        - asset: assets/fonts/AtkinsonHyperlegibleNext.ttf
+    - family: AtkinsonMono
+      fonts:
+        - asset: assets/fonts/AtkinsonHyperlegibleMono.ttf

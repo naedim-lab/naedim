@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "family": "Sidewalk EfficientDet-D0 with distance head, 29 classes, FP16",
+  "source": "https://huggingface.co/datasets/IoTSmartCane/smart-cane-sidewalk-data/tree/main/exports (private)",
+  "sha256": {
+    "smart_cane_effdet_d0_dist_fp16.tflite": "863190af907d2600a887733f6631556bb201305f5ad654fff9aac2f73ef36e26",
+    "sidewalk_metadata.json": "762fa61fa142528ad143bcf6bcdae0e3ba7157487ae69c22b1e063be56a86b30"
+  },
+  "input": {
+    "dtype": "float32",
+    "color": "RGB",
+    "resize": "letterbox bilinear, grey 114 padding",
+    "normalization": "ImageNet mean/std",
+    "layout": "NHWC"
+  },
+  "output": "[1, 5456, 35]: 29 class logits, ltrb box, centre-ness logit, log distance; decoded in the app",
+  "limitations": [
+    "Distance head trained on a ZED2 (fx 1399 px at 1920 wide); the app rescales for the configured field of view, unmeasured",
+    "Misses the bus filling bench_bus.jpg"
+  ],
+  "choice": "FP16 only: on the phone it ran as fast as FP32 (about 215 ms) at half the size; the INT8-weight export was no faster"
+}

@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      boards:
+        description: Compile the Nano and ESP32 firmware matrix (Arduino CLI)
+        type: boolean
+        default: false
+      android:
+        description: Build the Android debug APK (downloads the Android SDK/NDK)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  host:
+    name: Host validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Toolchain
+        run: nix develop --command just doctor
+      - name: Validate (sanitizers on)
+        run: nix develop --command just validate --keep-going
+      - name: Upload reports and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: host-validation
+          path: |
+            out/reports/
+            out/logs/
+          if-no-files-found: warn
+
+  boards:
+    name: Firmware target builds
+    if: github.event_name == 'workflow_dispatch' && inputs.boards
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install pinned Arduino cores and libraries
+        run: nix develop .#firmware --command python3 firmware/scripts/build.py --install --camera
+      - name: Compile all boards
+        run: nix develop .#firmware --command just boards --keep-going
+      - name: Upload reports and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: board-builds
+          path: |
+            out/reports/
+            out/logs/
+          if-no-files-found: warn
+
+  android:
+    name: Android debug APK
+    if: github.event_name == 'workflow_dispatch' && inputs.android
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build APK
+        run: nix develop .#android --command just build-android
+      - name: Upload APK, reports and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android
+          path: |
+            out/android/
+            out/reports/
+            out/logs/
+          if-no-files-found: warn

@@ -1,0 +1,6 @@
+line-length = 120
+target-version = "py39"
+extend-exclude = [".tools", "out", "build", "tests/artifacts", "apps/companion/ios", "apps/companion/android", "apps/companion/macos", "apps/companion/linux", "apps/companion/windows"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]

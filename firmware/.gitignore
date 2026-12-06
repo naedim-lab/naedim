@@ -1,0 +1,4 @@
+build/
+.arduino/
+*.local.h
+__pycache__/

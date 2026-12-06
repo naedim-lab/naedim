@@ -1,0 +1,7 @@
+name: naedim_workspace
+publish_to: none
+environment:
+  sdk: ^3.13.3
+workspace:
+  - apps/companion
+  - tests/system

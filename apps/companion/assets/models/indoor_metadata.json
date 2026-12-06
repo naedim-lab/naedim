@@ -1,0 +1,360 @@
+{
+  "mode": "INDOOR (SUN RGB-D 15 Classroom/Indoor Classes)",
+  "runtime": "LiteRT (.tflite)",
+  "verified_interpreter": "ai-edge-litert (2.3.0)",
+  "converter_used": "litert-torch (fp32) + onnx2tf/TFLiteConverter (fp16) + ai_edge_quantizer_wi8_afp32 (int8)",
+  "model": "Indoor EfficientDet-D0 (+ Close-Range Distance Head)",
+  "img_size": 512,
+  "output_tensor_format": "[1, 5456, C+6] -> cls(0:C), box_ltrb(C:C+4), ctr(C+4:C+5), depth_log(C+5:C+6)",
+  "num_classes": 15,
+  "class_names": [
+    "person",
+    "chair",
+    "table_desk",
+    "whiteboard_screen",
+    "monitor_screen",
+    "laptop",
+    "door",
+    "cabinet_shelf",
+    "sofa_bench",
+    "trash_bin",
+    "box",
+    "bag_backpack",
+    "potted_plant",
+    "printer",
+    "bed"
+  ],
+  "train_camera_fx_fhd_px": 1775.8,
+  "fov_calibration_note": "Z_calibrated = Z_pred * (f_cane_fhd_px / 1775.8)",
+  "models": {
+    "fp32": {
+      "file": "smart_cane_indoor_effdet_d0_fp32.tflite",
+      "size_mb": 16.36,
+      "layout": "NCHW",
+      "input_dtype": "float32",
+      "input_shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        5456,
+        21
+      ],
+      "max_abs_diff": 0.00089,
+      "mean_abs_diff": 6e-06,
+      "cpu_ms": 188.0
+    },
+    "fp16": {
+      "file": "smart_cane_indoor_effdet_d0_fp16.tflite",
+      "size_mb": 8.15,
+      "layout": "NHWC",
+      "input_dtype": "float32",
+      "input_shape": [
+        1,
+        512,
+        512,
+        3
+      ],
+      "output_shape": [
+        1,
+        5456,
+        21
+      ],
+      "max_abs_diff": 0.29465,
+      "mean_abs_diff": 0.002767,
+      "cpu_ms": 160.4
+    },
+    "int8_weight_only": {
+      "file": "smart_cane_indoor_effdet_d0_int8.tflite",
+      "size_mb": 5.04,
+      "layout": "NCHW",
+      "input_dtype": "float32",
+      "input_shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        5456,
+        21
+      ],
+      "max_abs_diff": 5.36373,
+      "mean_abs_diff": 0.045567,
+      "cpu_ms": 129.1
+    }
+  },
+  "e2e_smart_cane_predictor_test": {
+    "fp32": [
+      {
+        "image": "sunrgbd_00000.jpg",
+        "latency_ms": 157.5,
+        "num_dets": 5,
+        "danger_alert": false,
+        "top3": [
+          {
+            "class": "cabinet_shelf",
+            "dist_m": 1.73,
+            "score": 0.501,
+            "corridor": false,
+            "alert": "DANGER"
+          },
+          {
+            "class": "bed",
+            "dist_m": 2.18,
+            "score": 0.579,
+            "corridor": false,
+            "alert": "CAUTION"
+          },
+          {
+            "class": "cabinet_shelf",
+            "dist_m": 2.82,
+            "score": 0.359,
+            "corridor": false,
+            "alert": "CAUTION"
+          }
+        ]
+      },
+      {
+        "image": "sunrgbd_00001.jpg",
+        "latency_ms": 146.0,
+        "num_dets": 6,
+        "danger_alert": false,
+        "top3": [
+          {
+            "class": "bed",
+            "dist_m": 1.72,
+            "score": 0.58,
+            "corridor": true,
+            "alert": "DANGER"
+          },
+          {
+            "class": "cabinet_shelf",
+            "dist_m": 2.67,
+            "score": 0.693,
+            "corridor": false,
+            "alert": "CAUTION"
+          },
+          {
+            "class": "chair",
+            "dist_m": 2.67,
+            "score": 0.449,
+            "corridor": false,
+            "alert": "CAUTION"
+          }
+        ]
+      },
+      {
+        "image": "sunrgbd_00039.jpg",
+        "latency_ms": 166.7,
+        "num_dets": 4,
+        "danger_alert": true,
+        "top3": [
+          {
+            "class": "bed",
+            "dist_m": 1.81,
+            "score": 0.613,
+            "corridor": true,
+            "alert": "DANGER"
+          },
+          {
+            "class": "cabinet_shelf",
+            "dist_m": 2.63,
+            "score": 0.522,
+            "corridor": false,
+            "alert": "CAUTION"
+          },
+          {
+            "class": "cabinet_shelf",
+            "dist_m": 4.0,
+            "score": 0.613,
+            "corridor": false,
+            "alert": "CAUTION"
+          }
+        ]
+      }
+    ],
+    "fp16": [
+      {
+        "image": "sunrgbd_00000.jpg",
+        "latency_ms": 143.1,
+        "num_dets": 5,
+        "danger_alert": false,
+        "top3": [
+          {
+            "class": "cabinet_shelf",
+            "dist_m": 1.73,
+            "score": 0.501,
+            "corridor": false,
+            "alert": "DANGER"
+          },
+          {
+            "class": "bed",
+            "dist_m": 2.18,
+            "score": 0.579,
+            "corridor": false,
+            "alert": "CAUTION"
+          },
+          {
+            "class": "cabinet_shelf",
+            "dist_m": 2.81,
+            "score": 0.359,
+            "corridor": false,
+            "alert": "CAUTION"
+          }
+        ]
+      },
+      {
+        "image": "sunrgbd_00001.jpg",
+        "latency_ms": 145.2,
+        "num_dets": 6,
+        "danger_alert": false,
+        "top3": [
+          {
+            "class": "bed",
+            "dist_m": 1.72,
+            "score": 0.579,
+            "corridor": true,
+            "alert": "DANGER"
+          },
+          {
+            "class": "cabinet_shelf",
+            "dist_m": 2.67,
+            "score": 0.693,
+            "corridor": false,
+            "alert": "CAUTION"
+          },
+          {
+            "class": "chair",
+            "dist_m": 2.67,
+            "score": 0.45,
+            "corridor": false,
+            "alert": "CAUTION"
+          }
+        ]
+      },
+      {
+        "image": "sunrgbd_00039.jpg",
+        "latency_ms": 143.9,
+        "num_dets": 4,
+        "danger_alert": true,
+        "top3": [
+          {
+            "class": "bed",
+            "dist_m": 1.81,
+            "score": 0.613,
+            "corridor": true,
+            "alert": "DANGER"
+          },
+          {
+            "class": "cabinet_shelf",
+            "dist_m": 2.63,
+            "score": 0.522,
+            "corridor": false,
+            "alert": "CAUTION"
+          },
+          {
+            "class": "cabinet_shelf",
+            "dist_m": 4.0,
+            "score": 0.613,
+            "corridor": false,
+            "alert": "CAUTION"
+          }
+        ]
+      }
+    ],
+    "int8_weight_only": [
+      {
+        "image": "sunrgbd_00000.jpg",
+        "latency_ms": 144.1,
+        "num_dets": 5,
+        "danger_alert": false,
+        "top3": [
+          {
+            "class": "cabinet_shelf",
+            "dist_m": 1.73,
+            "score": 0.502,
+            "corridor": false,
+            "alert": "DANGER"
+          },
+          {
+            "class": "bed",
+            "dist_m": 2.18,
+            "score": 0.581,
+            "corridor": false,
+            "alert": "CAUTION"
+          },
+          {
+            "class": "cabinet_shelf",
+            "dist_m": 2.71,
+            "score": 0.355,
+            "corridor": false,
+            "alert": "CAUTION"
+          }
+        ]
+      },
+      {
+        "image": "sunrgbd_00001.jpg",
+        "latency_ms": 149.1,
+        "num_dets": 6,
+        "danger_alert": false,
+        "top3": [
+          {
+            "class": "bed",
+            "dist_m": 1.71,
+            "score": 0.576,
+            "corridor": true,
+            "alert": "DANGER"
+          },
+          {
+            "class": "chair",
+            "dist_m": 2.62,
+            "score": 0.43,
+            "corridor": false,
+            "alert": "CAUTION"
+          },
+          {
+            "class": "cabinet_shelf",
+            "dist_m": 2.65,
+            "score": 0.688,
+            "corridor": false,
+            "alert": "CAUTION"
+          }
+        ]
+      },
+      {
+        "image": "sunrgbd_00039.jpg",
+        "latency_ms": 146.5,
+        "num_dets": 4,
+        "danger_alert": true,
+        "top3": [
+          {
+            "class": "bed",
+            "dist_m": 1.8,
+            "score": 0.623,
+            "corridor": true,
+            "alert": "DANGER"
+          },
+          {
+            "class": "cabinet_shelf",
+            "dist_m": 2.61,
+            "score": 0.533,
+            "corridor": false,
+            "alert": "CAUTION"
+          },
+          {
+            "class": "cabinet_shelf",
+            "dist_m": 3.99,
+            "score": 0.618,
+            "corridor": false,
+            "alert": "CAUTION"
+          }
+        ]
+      }
+    ]
+  }
+}

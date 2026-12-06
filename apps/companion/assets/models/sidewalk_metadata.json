@@ -1,0 +1,406 @@
+{
+  "runtime": "LiteRT (.tflite)",
+  "verified_interpreter": "ai-edge-litert (2.3.0)",
+  "converter_used": "litert-torch (fp32) + onnx2tf/TFLiteConverter (fp16) + ai_edge_quantizer_wi8_afp32 (int8)",
+  "model": "EfficientDet-D0 (+ Distance Regression Head)",
+  "img_size": 512,
+  "output_tensor_format": "[1, 5456, C+6] -> cls(0:C), box_ltrb(C:C+4), ctr(C+4:C+5), depth_log(C+5:C+6)",
+  "num_classes": 29,
+  "class_names": [
+    "barricade",
+    "bench",
+    "bicycle",
+    "bollard",
+    "bus",
+    "car",
+    "carrier",
+    "cat",
+    "chair",
+    "dog",
+    "fire_hydrant",
+    "kiosk",
+    "motorcycle",
+    "movable_signage",
+    "parking_meter",
+    "person",
+    "pole",
+    "potted_plant",
+    "power_controller",
+    "scooter",
+    "stop",
+    "stroller",
+    "table",
+    "traffic_light",
+    "traffic_light_controller",
+    "traffic_sign",
+    "tree_trunk",
+    "truck",
+    "wheelchair"
+  ],
+  "train_camera_fx_fhd_px": 1399.0,
+  "fov_calibration_note": "Z_calibrated = Z_pred * (f_cane / 1399.0)",
+  "models": {
+    "fp32": {
+      "file": "smart_cane_effdet_d0_dist_fp32.tflite",
+      "size_mb": 16.36,
+      "layout": "NCHW",
+      "input_dtype": "float32",
+      "input_shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        5456,
+        35
+      ],
+      "max_abs_diff": 0.0004,
+      "mean_abs_diff": 8e-06,
+      "cpu_ms": 128.5
+    },
+    "fp16": {
+      "file": "smart_cane_effdet_d0_dist_fp16.tflite",
+      "size_mb": 8.16,
+      "layout": "NHWC",
+      "input_dtype": "float32",
+      "input_shape": [
+        1,
+        512,
+        512,
+        3
+      ],
+      "output_shape": [
+        1,
+        5456,
+        35
+      ],
+      "max_abs_diff": 0.31951,
+      "mean_abs_diff": 0.003142,
+      "cpu_ms": 126.9
+    },
+    "int8_weight_only": {
+      "file": "smart_cane_effdet_d0_dist_int8_dyn.tflite",
+      "size_mb": 5.01,
+      "layout": "NCHW",
+      "input_dtype": "float32",
+      "input_shape": [
+        1,
+        3,
+        512,
+        512
+      ],
+      "output_shape": [
+        1,
+        5456,
+        35
+      ],
+      "max_abs_diff": 4.64133,
+      "mean_abs_diff": 0.044545,
+      "cpu_ms": 126.7
+    }
+  },
+  "smoke_test": {
+    "image": "Depth_005_ZED2_KSC_008904.jpg",
+    "model": "smart_cane_effdet_d0_dist_fp16.tflite",
+    "latency_ms": 122.9,
+    "num_raw_above_0.35": 40,
+    "top5_points": [
+      {
+        "class": "car",
+        "score": 0.697,
+        "dist_m": 16.06
+      },
+      {
+        "class": "car",
+        "score": 0.624,
+        "dist_m": 3.31
+      },
+      {
+        "class": "car",
+        "score": 0.61,
+        "dist_m": 3.27
+      },
+      {
+        "class": "car",
+        "score": 0.61,
+        "dist_m": 16.57
+      },
+      {
+        "class": "person",
+        "score": 0.608,
+        "dist_m": 4.56
+      }
+    ]
+  },
+  "e2e_smart_cane_predictor_test": {
+    "fp32": [
+      {
+        "image": "Depth_005_ZED2_KSC_008904.jpg",
+        "latency_ms": 154.1,
+        "num_dets": 9,
+        "danger_alert": false,
+        "top3": [
+          {
+            "class": "car",
+            "dist_m": 3.31,
+            "score": 0.624,
+            "corridor": false,
+            "alert": "CAUTION"
+          },
+          {
+            "class": "car",
+            "dist_m": 3.68,
+            "score": 0.373,
+            "corridor": false,
+            "alert": "CAUTION"
+          },
+          {
+            "class": "person",
+            "dist_m": 4.56,
+            "score": 0.608,
+            "corridor": true,
+            "alert": "SAFE"
+          }
+        ]
+      },
+      {
+        "image": "Depth_005_ZED2_KSC_008905.jpg",
+        "latency_ms": 157.2,
+        "num_dets": 8,
+        "danger_alert": false,
+        "top3": [
+          {
+            "class": "tree_trunk",
+            "dist_m": 4.29,
+            "score": 0.424,
+            "corridor": true,
+            "alert": "SAFE"
+          },
+          {
+            "class": "tree_trunk",
+            "dist_m": 4.33,
+            "score": 0.433,
+            "corridor": true,
+            "alert": "SAFE"
+          },
+          {
+            "class": "person",
+            "dist_m": 7.91,
+            "score": 0.786,
+            "corridor": true,
+            "alert": "SAFE"
+          }
+        ]
+      },
+      {
+        "image": "Depth_005_ZED2_KSC_008906.jpg",
+        "latency_ms": 140.1,
+        "num_dets": 8,
+        "danger_alert": false,
+        "top3": [
+          {
+            "class": "tree_trunk",
+            "dist_m": 5.69,
+            "score": 0.366,
+            "corridor": true,
+            "alert": "SAFE"
+          },
+          {
+            "class": "tree_trunk",
+            "dist_m": 5.74,
+            "score": 0.489,
+            "corridor": true,
+            "alert": "SAFE"
+          },
+          {
+            "class": "tree_trunk",
+            "dist_m": 6.98,
+            "score": 0.457,
+            "corridor": true,
+            "alert": "SAFE"
+          }
+        ]
+      }
+    ],
+    "fp16": [
+      {
+        "image": "Depth_005_ZED2_KSC_008904.jpg",
+        "latency_ms": 135.7,
+        "num_dets": 9,
+        "danger_alert": false,
+        "top3": [
+          {
+            "class": "car",
+            "dist_m": 3.32,
+            "score": 0.624,
+            "corridor": false,
+            "alert": "CAUTION"
+          },
+          {
+            "class": "car",
+            "dist_m": 3.68,
+            "score": 0.374,
+            "corridor": false,
+            "alert": "CAUTION"
+          },
+          {
+            "class": "person",
+            "dist_m": 4.56,
+            "score": 0.608,
+            "corridor": true,
+            "alert": "SAFE"
+          }
+        ]
+      },
+      {
+        "image": "Depth_005_ZED2_KSC_008905.jpg",
+        "latency_ms": 135.8,
+        "num_dets": 9,
+        "danger_alert": false,
+        "top3": [
+          {
+            "class": "tree_trunk",
+            "dist_m": 4.29,
+            "score": 0.423,
+            "corridor": true,
+            "alert": "SAFE"
+          },
+          {
+            "class": "tree_trunk",
+            "dist_m": 4.33,
+            "score": 0.433,
+            "corridor": true,
+            "alert": "SAFE"
+          },
+          {
+            "class": "person",
+            "dist_m": 7.92,
+            "score": 0.786,
+            "corridor": true,
+            "alert": "SAFE"
+          }
+        ]
+      },
+      {
+        "image": "Depth_005_ZED2_KSC_008906.jpg",
+        "latency_ms": 135.5,
+        "num_dets": 8,
+        "danger_alert": false,
+        "top3": [
+          {
+            "class": "tree_trunk",
+            "dist_m": 5.69,
+            "score": 0.367,
+            "corridor": true,
+            "alert": "SAFE"
+          },
+          {
+            "class": "tree_trunk",
+            "dist_m": 5.74,
+            "score": 0.488,
+            "corridor": true,
+            "alert": "SAFE"
+          },
+          {
+            "class": "tree_trunk",
+            "dist_m": 6.98,
+            "score": 0.457,
+            "corridor": true,
+            "alert": "SAFE"
+          }
+        ]
+      }
+    ],
+    "int8_weight_only": [
+      {
+        "image": "Depth_005_ZED2_KSC_008904.jpg",
+        "latency_ms": 141.2,
+        "num_dets": 9,
+        "danger_alert": false,
+        "top3": [
+          {
+            "class": "car",
+            "dist_m": 3.3,
+            "score": 0.619,
+            "corridor": false,
+            "alert": "CAUTION"
+          },
+          {
+            "class": "car",
+            "dist_m": 4.2,
+            "score": 0.375,
+            "corridor": false,
+            "alert": "SAFE"
+          },
+          {
+            "class": "person",
+            "dist_m": 4.61,
+            "score": 0.597,
+            "corridor": true,
+            "alert": "SAFE"
+          }
+        ]
+      },
+      {
+        "image": "Depth_005_ZED2_KSC_008905.jpg",
+        "latency_ms": 137.6,
+        "num_dets": 9,
+        "danger_alert": false,
+        "top3": [
+          {
+            "class": "tree_trunk",
+            "dist_m": 4.3,
+            "score": 0.432,
+            "corridor": true,
+            "alert": "SAFE"
+          },
+          {
+            "class": "tree_trunk",
+            "dist_m": 4.33,
+            "score": 0.436,
+            "corridor": true,
+            "alert": "SAFE"
+          },
+          {
+            "class": "person",
+            "dist_m": 7.9,
+            "score": 0.789,
+            "corridor": true,
+            "alert": "SAFE"
+          }
+        ]
+      },
+      {
+        "image": "Depth_005_ZED2_KSC_008906.jpg",
+        "latency_ms": 157.6,
+        "num_dets": 8,
+        "danger_alert": false,
+        "top3": [
+          {
+            "class": "tree_trunk",
+            "dist_m": 5.6,
+            "score": 0.353,
+            "corridor": true,
+            "alert": "SAFE"
+          },
+          {
+            "class": "tree_trunk",
+            "dist_m": 5.71,
+            "score": 0.496,
+            "corridor": true,
+            "alert": "SAFE"
+          },
+          {
+            "class": "tree_trunk",
+            "dist_m": 6.68,
+            "score": 0.439,
+            "corridor": true,
+            "alert": "SAFE"
+          }
+        ]
+      }
+    ]
+  }
+}

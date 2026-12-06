@@ -1,0 +1,820 @@
+{
+  "@@locale": "en",
+  "appName": "Naedim",
+  "settings": "Settings",
+  "overview": "Overview",
+  "alerts": "Alerts",
+  "alertRange": "Alert range",
+  "padStrength": "Pad strength",
+  "gentle": "Gentle",
+  "medium": "Medium",
+  "strong": "Strong",
+  "stopStrength": "Stop alerts always request full strength.",
+  "padRangeCamera": "Pad range, camera",
+  "padRangeTof": "Pad range, distance sensor",
+  "padRangeNote": "Nearer hazards buzz the pad, farther ones are spoken. Stops and drop-offs buzz at any range.",
+  "phoneBackup": "Vibrate the phone as a backup",
+  "voice": "Voice",
+  "spokenAlerts": "Spoken alerts",
+  "verbosity": "How much to say",
+  "brief": "Brief",
+  "standard": "Standard",
+  "full": "Full",
+  "briefNote": "Only warnings and stops.",
+  "standardNote": "Adds cautions and repeats lasting warnings.",
+  "fullNote": "Repeats cautions and says what's approaching.",
+  "speakingSpeed": "Speaking speed",
+  "slow": "Slow",
+  "relaxed": "Relaxed",
+  "normal": "Normal",
+  "brisk": "Brisk",
+  "fast": "Fast",
+  "hearSample": "Hear a sample",
+  "distanceUnit": "Distances in",
+  "meters": "Meters",
+  "feet": "Feet",
+  "nameObjectsNote": "Objects turned off still alert as obstacles.",
+  "emergency": "Emergency",
+  "emergencySettingsNote": "Who to contact after SOS or a dropped cane.",
+  "contactName": "Contact name",
+  "contactPhone": "Contact phone number",
+  "detectDrop": "Detect a dropped cane",
+  "countdown": "Countdown before calling",
+  "caneSetup": "Cane setup",
+  "useDemo": "Use the demo cane",
+  "appearance": "Appearance",
+  "theme": "Theme",
+  "auto": "Auto",
+  "dark": "Dark",
+  "light": "Light",
+  "testsDemo": "Tests and demo",
+  "yourCaneNote": "Use the Wi-Fi name and password set on your camera unit.",
+  "cameraWifiName": "Camera unit Wi-Fi name",
+  "cameraWifiPassword": "Camera unit Wi-Fi password",
+  "setupCode": "Setup code, if your cane came with one",
+  "notSaved": "Not saved yet.",
+  "joinWifiNote": "Android joins automatically. On iPhone, join in Wi-Fi settings.",
+  "saveWifi": "Save camera Wi-Fi",
+  "sensorRememberFirst": "Remembers the first nearby sensor unit.",
+  "sensorRemembered": "Sensor saved. Other canes are ignored.",
+  "forgetSensor": "Forget this sensor unit",
+  "forgetSensorHint": "The next sensor unit found nearby takes its place",
+  "pauseGuidance": "Pause guidance",
+  "startGuidance": "Start guidance",
+  "aroundMe": "Around me",
+  "aroundMeHint": "Speaks everything the cane can detect",
+  "sos": "SOS",
+  "sosHint": "Counts down 5 seconds, then calls for help",
+  "caneConnected": "Cane connected",
+  "sensorOnly": "Sensor unit only",
+  "cameraOnly": "Camera unit only",
+  "connectingCane": "Connecting to cane",
+  "caneDisconnected": "Cane not connected",
+  "demo": "Demo",
+  "paused": "Guidance is paused",
+  "pausedSpoken": "Guidance is paused.",
+  "pausedNote": "The cane does not vibrate on its own.",
+  "offlineSpoken": "Cane not connected. No warnings are coming from the phone.",
+  "offlineNote": "No alerts. Check that both units are on.",
+  "clearSensorSpoken": "Path clear. Objects will not be named.",
+  "clearSpoken": "Path clear.",
+  "clear": "Path clear",
+  "cameraOnlyNote": "Camera only. Distances are rough, and drop-offs aren't detected.",
+  "stop": "Stop",
+  "aboutPrefix": "About ",
+  "activity": "Activity",
+  "show": "Show",
+  "all": "All",
+  "cane": "Cane",
+  "emptyActivity": "Alerts show up here with time and distance.",
+  "urgent": "Urgent",
+  "warning": "Warning",
+  "caution": "Caution",
+  "noted": "Noted",
+  "emergencyContact": "your emergency contact",
+  "caneDroppedQuestion": "The cane was dropped.\nAre you okay?",
+  "callingHelp": "Calling for help",
+  "noContactCountdown": "No contact set. Calling out for help in",
+  "imOkay": "I'm okay",
+  "cancelHelpHint": "Cancels the call for help",
+  "helpRequested": "Help requested",
+  "noContactActive": "No contact is set. Calling out to people nearby.",
+  "endEmergency": "End emergency",
+  "emergencyEnded": "Emergency ended.",
+  "welcomeTitle": "A cane that sees further",
+  "welcomeOverhead": "Warns of obstacles at head height",
+  "welcomeObstacles": "Alerts you to nearby obstacles",
+  "welcomeSweep": "Sweep wide to scan farther",
+  "continueAction": "Continue",
+  "padIntro": "How the pad feels",
+  "padIntroNote": "The buzzing side shows where. Faster means closer. All three means stop.",
+  "connectCane": "Connect your cane",
+  "connectIntro": "Turn both units on nearby. The app connects automatically.",
+  "noBluetooth": "This phone has no Bluetooth, so it can't connect to a cane.",
+  "demoCane": "Demo cane",
+  "tryWithoutCane": "No cane yet? Try without one",
+  "contactTitle": "Emergency contact",
+  "contactIntro": "Contacted after SOS or a dropped cane.\nYou can also add one later in Settings.",
+  "finish": "Finish",
+  "skipSetup": "Skip setup",
+  "back": "Back",
+  "testPad": "Test the pad",
+  "whatCaneSees": "What the cane sees",
+  "distanceSensor": "Distance sensor",
+  "ground": "Ground",
+  "obstacle": "Obstacle",
+  "overhead": "Overhead",
+  "drop": "Drop",
+  "noReading": "No reading",
+  "camera": "Camera",
+  "noPicture": "No picture",
+  "simulatedCamera": "Simulated camera",
+  "street": "Street",
+  "sensorPower": "Sensor unit power",
+  "sensorPowerNote": "Turn off for camera-only mode.",
+  "cameraPower": "Camera unit power",
+  "cameraPowerNote": "Turn off for sensor-only mode.",
+  "brightSun": "Bright sunlight",
+  "brightSunNote": "Cuts the distance sensor's range to about 1 m.",
+  "pickUp": "Pick the cane up",
+  "dropCane": "Drop the cane",
+  "dropHint": "After 8 seconds on the ground, starts the fall countdown",
+  "sensorOnlySummary": "Sensor only. Distances and drop-offs work, but objects aren't named and the pad is off.",
+  "cameraOnlySummary": "Camera only. Distances are rough, and drop-offs aren't detected.",
+  "offlineSummary": "Guidance off. The cane does not vibrate on its own.",
+  "visionFailed": "Object recognition failed. Camera alerts are off.",
+  "visionSlow": "Object recognition is too slow. Camera alerts are off.",
+  "padFailedWarning": "Pad not responding. Alerts use the phone instead.",
+  "padFaultWarning": "The pad has a motor fault. Alerts use the phone for now.",
+  "connected": "Connected",
+  "connectedNoData": "Connected, no data",
+  "connecting": "Connecting",
+  "disconnected": "Not connected",
+  "connect": "Connect",
+  "caneBattery": "Cane battery",
+  "unavailable": "Unavailable",
+  "charging": "Charging",
+  "lowBattery": "Low battery",
+  "padNoAnswer": "The pad didn't answer. Check the cane connection.",
+  "left": "Left",
+  "middle": "Middle",
+  "right": "Right",
+  "allPadHint": "Taps all three motors to demonstrate the stop warning",
+  "language": "Language",
+  "languageNote": "Used for the app and spoken alerts.",
+  "guidanceStarted": "Guidance started",
+  "guidancePaused": "Guidance paused",
+  "guidanceOn": "Guidance on.",
+  "guidanceOnStarting": "Guidance on. Object recognition is starting.",
+  "guidanceOnVisionFailed": "Guidance on. Object recognition is not working.",
+  "guidanceOnNoCamera": "Guidance on. Camera unit is not connected.",
+  "guidanceOnNoSensor": "Guidance on. Sensor unit is not connected.",
+  "guidanceOnStartingNoSensor": "Guidance on. Object recognition is starting. The sensor unit is not connected.",
+  "guidanceOnFailedNoSensor": "Guidance on, but object recognition is not working and the sensor unit is not connected.",
+  "guidanceOnOffline": "Guidance on, but the cane is not connected.",
+  "guidancePausedSpoken": "Guidance paused.",
+  "visionFailedNoSensor": "Object recognition is not working and the sensor unit is not connected.",
+  "caneNotConnectedSpoken": "The cane is not connected.",
+  "sceneCameraOnly": "Nothing recognized by the camera, which cannot tell whether the path is clear.",
+  "sceneNothingNear": "Nothing detected close ahead. The distance sensor does not check for drop-offs.",
+  "nothingDetected": "Nothing detected",
+  "nothingInView": "nothing in view",
+  "sceneClear": "Nothing detected. Path looks clear.",
+  "visionNotWorking": "Object recognition is not working.",
+  "cameraNotConnected": "Camera unit is not connected.",
+  "sensorNotConnected": "Sensor unit is not connected.",
+  "forHelp": "for help",
+  "fallQuestionSpoken": "The cane was dropped. Are you okay? ",
+  "possibleFall": "Possible fall detected",
+  "cancelled": "Cancelled.",
+  "emergencyCancelled": "Emergency cancelled",
+  "recognitionBack": "Object recognition is back.",
+  "cameraBack": "Camera unit is back.",
+  "bothConnected": "Both units connected",
+  "recognitionReady": "Object recognition is ready.",
+  "sensorBack": "Sensor unit is back.",
+  "caneConnectedSpoken": "Cane connected.",
+  "sensorConnected": "Sensor unit connected",
+  "recognitionStopped": "Object recognition stopped",
+  "cameraLost": "Camera unit lost",
+  "sensorConnectedVisionFailed": "Sensor unit connected. Object recognition is not working.",
+  "sensorConnectedCameraOffline": "Sensor unit connected. Camera unit is still offline.",
+  "recognitionStoppedSensorWorks": "Object recognition stopped. Distance sensing still works.",
+  "cameraLostSensorWorks": "Camera unit lost. Distance sensing still works.",
+  "cameraConnected": "Camera unit connected",
+  "sensorLost": "Sensor unit lost",
+  "recognitionReadySensorOffline": "Object recognition is ready. Sensor unit is still offline.",
+  "cameraConnectedSensorOffline": "Camera unit connected. Sensor unit is still offline.",
+  "sensorLostCameraOnly": "Sensor unit lost. Camera only. Drop-offs and falls will not be detected.",
+  "recognitionStoppedNoWarnings": "Object recognition stopped. No warnings from the phone.",
+  "caneDisconnectedEvent": "Cane disconnected",
+  "caneDisconnectedNoWarnings": "Cane disconnected. No warnings from the phone.",
+  "noPad": "No pad can be reached",
+  "noPadSensorOnlyEvent": "No pad: camera unit not connected",
+  "phoneVibratesInstead": "The phone vibrates instead",
+  "warningsSpokenOnly": "Warnings are spoken only",
+  "noPadSensorOnly": "The cane pad is off. It needs the camera unit, which is not connected. Warnings are spoken only.",
+  "noPadSensorOnlyPhone": "The cane pad is off. It needs the camera unit, which is not connected. The phone will vibrate instead.",
+  "helpNeeded": "Help needed.",
+  "noContactHelp": "No emergency contact is set. Help needed.",
+  "fallReason": "A possible fall was detected.",
+  "manualReason": "Help was requested from the app.",
+  "contactNotified": "Emergency contact notified",
+  "noContact": "No emergency contact set",
+  "contactFailed": "Could not reach emergency contact",
+  "padMotorFaultPhone": "The cane pad has a motor fault. The phone will vibrate instead.",
+  "padMotorFault": "The cane pad has a motor fault.",
+  "padNoResponsePhone": "The cane pad is not responding. The phone will vibrate instead.",
+  "padNoResponse": "The cane pad is not responding.",
+  "fieldInactive": "Field view. Not active.",
+  "noData": "no data",
+  "onlyGround": "only ground in view",
+  "recognitionStarting": "starting recognition",
+  "recognitionTooSlow": "pictures cannot be recognised in time",
+  "nothingRecognised": "nothing recognised",
+  "city": "City",
+  "quiet": "Quiet",
+  "crossing": "Crossing",
+  "cityDescription": "Pole, people, low branch, cyclist, parked cars, stairs down.",
+  "quietDescription": "Clear path to verify the cane stays quiet.",
+  "crossingDescription": "Passing cars, a bus, and crossing pedestrians.",
+  "obstacles": "Obstacles",
+  "overheadObstacles": "Overhead obstacles",
+  "dropOffs": "Drop-offs",
+  "people": "People",
+  "vehicles": "Cars, buses and trucks",
+  "cycles": "Bicycles and motorcycles",
+  "animals": "Animals",
+  "seating": "Benches and chairs",
+  "fixtures": "Hydrants, signs and planters",
+  "zoneLeft": "on your left",
+  "zoneCenter": "ahead",
+  "zoneRight": "on your right",
+  "ahead": "Ahead",
+  "veryClose": "very close",
+  "sensorUnit": "Sensor unit",
+  "cameraUnit": "Camera unit",
+  "watching": "Watching {range} ahead.",
+  "@watching": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "watchingUnnamed": "Watching {range} ahead, without naming objects.",
+  "@watchingUnnamed": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "opensOverview": "{status}. Opens overview.",
+  "@opensOverview": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "stepPosition": "Step {index} of {total}",
+  "@stepPosition": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "seconds": "{count} s",
+  "@seconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsSpoken": "{count} seconds",
+  "@secondsSpoken": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contactingIn": "Contacting {name} in",
+  "@contactingIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reachingContact": "Reaching {name}…",
+  "@reachingContact": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "messageReady": "Location message ready for {name}. Calling out nearby.",
+  "@messageReady": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotReach": "Couldn't reach {name}. Calling out nearby.",
+  "@couldNotReach": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "decrease": "Decrease {label}",
+  "@decrease": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "increase": "Increase {label}",
+  "@increase": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "tapMotor": "Taps the {label} motor once",
+  "@tapMotor": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "connectUnit": "Connect {name}",
+  "@connectUnit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "countdownStarted": "Countdown started, {count} seconds",
+  "@countdownStarted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyCountdownSpoken": "{lead}Calling {name} in {count} seconds. Press I am okay to cancel.",
+  "@emergencyCountdownSpoken": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contactingNow": "Contacting {name} now.",
+  "@contactingNow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "estimatedDistance": "About {distance}",
+  "@estimatedDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "padDriverFault": "{name} pad driver reports a fault",
+  "@padDriverFault": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "padDriverRecovered": "{name} pad driver fault cleared",
+  "@padDriverRecovered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "padResponding": "{name} pad is responding again",
+  "@padResponding": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "padBack": "{name} pad is back.",
+  "@padBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "padNotResponding": "{name} pad is not responding",
+  "@padNotResponding": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unitBatteryLow": "{name} battery low, {percent}%.",
+  "@unitBatteryLow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldClear": "{zone} clear.",
+  "@fieldClear": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldHazard": "{zone}: {name}, {distance}.",
+  "@fieldHazard": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldDescription": "Field view. {description}",
+  "@fieldDescription": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "sensorDescription": "Distance sensor: {sensor}. Camera: {camera}.",
+  "@sensorDescription": {
+    "placeholders": {
+      "sensor": {
+        "type": "String"
+      },
+      "camera": {
+        "type": "String"
+      }
+    }
+  },
+  "sensorZones": "{obstacles} zones show an obstacle, {drops} show a drop",
+  "@sensorZones": {
+    "placeholders": {
+      "obstacles": {
+        "type": "int"
+      },
+      "drops": {
+        "type": "int"
+      }
+    }
+  },
+  "sampleAlert": "Person ahead.",
+  "person": "person",
+  "bicycle": "bicycle",
+  "motorcycle": "motorcycle",
+  "car": "car",
+  "bus": "bus",
+  "truck": "truck",
+  "dog": "dog",
+  "cat": "cat",
+  "bench": "bench",
+  "chair": "chair",
+  "couch": "couch",
+  "fireHydrant": "fire hydrant",
+  "parkingMeter": "parking meter",
+  "pottedPlant": "potted plant",
+  "obstacleNoun": "obstacle",
+  "overheadNoun": "overhead obstacle",
+  "dropOffNoun": "drop-off",
+  "pole": "pole",
+  "branch": "branch",
+  "barricade": "barricade",
+  "bollard": "bollard",
+  "cart": "cart",
+  "kiosk": "kiosk",
+  "signBoard": "sign board",
+  "utilityBox": "utility box",
+  "scooter": "scooter",
+  "busStop": "bus stop",
+  "stroller": "stroller",
+  "table": "table",
+  "trafficLight": "traffic light",
+  "signalBox": "signal box",
+  "trafficSign": "traffic sign",
+  "tree": "tree",
+  "wheelchair": "wheelchair",
+  "shelf": "shelf",
+  "trashBin": "trash bin",
+  "bag": "bag",
+  "box": "box",
+  "door": "door",
+  "printer": "printer",
+  "bed": "bed",
+  "whiteboard": "whiteboard",
+  "oneMeter": "1 meter",
+  "approaching": ", approaching",
+  "metersSpoken": "{value} meters",
+  "@metersSpoken": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "feetSpoken": "{value} feet",
+  "@feetSpoken": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "hazardHeadline": "{name} {zone}",
+  "@hazardHeadline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSpoken": "Stop. {headline}.",
+  "@stopSpoken": {
+    "placeholders": {
+      "headline": {
+        "type": "String"
+      }
+    }
+  },
+  "hazardSpoken": "{headline}{approaching}.",
+  "@hazardSpoken": {
+    "placeholders": {
+      "headline": {
+        "type": "String"
+      },
+      "approaching": {
+        "type": "String"
+      }
+    }
+  },
+  "hazardBrief": "{headline}.",
+  "@hazardBrief": {
+    "placeholders": {
+      "headline": {
+        "type": "String"
+      }
+    }
+  },
+  "danger": "Danger",
+  "pickedUpCancelled": "Cane picked up. Cancelled.",
+  "languageKorean": "한국어",
+  "languageEnglish": "English",
+  "wordmark": "Naedim",
+  "connectionProblem": "Connection problem. Check power and Settings.",
+  "pairingBoth": "Enter camera Wi-Fi name and password.",
+  "pairingName": "Enter camera Wi-Fi name.",
+  "pairingNameLong": "That Wi-Fi name is too long.",
+  "pairingPasswordCharacters": "Password allows English letters, digits, spaces, and symbols only.",
+  "pairingPasswordLength": "Password must be 12–63 characters.",
+  "bluetoothPermission": "Allow Bluetooth permission in system settings.",
+  "bluetoothOff": "Turn on Bluetooth to connect.",
+  "bluetoothUnsupported": "This phone has no Bluetooth LE.",
+  "bluetoothNotReady": "Bluetooth is not ready yet.",
+  "bluetoothRetry": "Bluetooth error. Trying again.",
+  "sensorNotFound": "Sensor unit not found. Check power and range.",
+  "boundSensorNotFound": "Saved sensor not found. Check power, or forget it in Settings.",
+  "linkDisconnected": "Disconnected.",
+  "sensorVersionMissing": "Sensor firmware unknown. Restart it or update cane and app.",
+  "sensorVersionMismatch": "Sensor firmware mismatch. Update cane and app together.",
+  "cameraVersionMissing": "Camera firmware unknown. Restart it or update cane and app.",
+  "cameraNotAnswering": "The camera isn't answering. Check its power.",
+  "cameraNotReachable": "Camera unreachable. Check power and Wi-Fi.",
+  "cameraRetry": "Camera connection error. Trying again.",
+  "cameraVersionMismatch": "Camera firmware mismatch. Update cane and app together.",
+  "cameraNotSetup": "The camera isn't set up. Enter its Wi-Fi in Settings.",
+  "cameraWifiNotFound": "Camera Wi-Fi not found. Check power and Settings.",
+  "cameraWifiFailed": "Could not join the camera unit Wi-Fi.",
+  "serviceTitle": "Naedim is active",
+  "serviceText": "Guiding you, or handling an emergency. Tap to open.",
+  "serviceChannel": "Guidance",
+  "serviceChannelDescription": "Shown while the app is guiding.",
+  "locationUnavailable": "My location could not be determined.",
+  "automaticMessage": "This is an automatic message from Naedim. {reason} {location}",
+  "@automaticMessage": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "currentLocation": "I am here: {link}",
+  "@currentLocation": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "lastLocation": "My last known position, {age} ago: {link}",
+  "@lastLocation": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "minutes": "{count} minutes",
+  "@minutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hours": "{count} hours",
+  "@hours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lookingAhead": "Looking ahead.",
+  "lookAheadNothing": "Nothing recognized further ahead.",
+  "lookAheadGroundLevel": "Nearby ground looks level.",
+  "lookAheadGroundUnknown": "Nearby ground is not being checked.",
+  "lookAheadNoCamera": "The camera is not working, so nothing further ahead was checked.",
+  "lookAheadCaveat": "The camera cannot detect curbs, steps or poles.",
+  "lookAheadEvent": "Looked ahead",
+  "lookAheadSetting": "Look ahead when I sweep wide",
+  "lookAheadNote": "Hear what's further ahead.",
+  "sweepCalibration": "Sweep calibration",
+  "sweepCalibrationNote": "Learns your usual and wide sweeps. Do this somewhere safe.",
+  "startCalibration": "Start calibration",
+  "forgetCalibration": "Forget calibration",
+  "calibrationNone": "Learns your sweep automatically as you walk.",
+  "calibrationSaved": "Usual sweep {usual}°, wide sweep {wide}°.",
+  "@calibrationSaved": {
+    "placeholders": {
+      "usual": {
+        "type": "int"
+      },
+      "wide": {
+        "type": "int"
+      }
+    }
+  },
+  "calibrationUsualStatus": "Sweep the way you normally do. {count} more strokes.",
+  "@calibrationUsualStatus": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calibrationWideStatus": "Now sweep wider, as if unsure. {count} more strokes.",
+  "@calibrationWideStatus": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calibrationUsualSpoken": "Sweep the cane the way you normally do while walking.",
+  "calibrationWideSpoken": "Now sweep wider, the way you would when unsure what is ahead.",
+  "calibrationDoneSpoken": "Calibration saved. Usual sweep {usual} degrees, wide sweep {wide} degrees.",
+  "@calibrationDoneSpoken": {
+    "placeholders": {
+      "usual": {
+        "type": "int"
+      },
+      "wide": {
+        "type": "int"
+      }
+    }
+  },
+  "calibrationTooFewSpoken": "Calibration stopped. No regular sweeps were found. Check that the sensor unit is connected, then try again.",
+  "calibrationNotWiderSpoken": "Calibration stopped. The wide sweeps were too close to your usual ones. Try again with bigger sweeps.",
+  "calibrationCancelledSpoken": "Calibration cancelled.",
+  "calibrationNeedsSensor": "Connect the sensor unit to calibrate.",
+  "caneMotion": "Cane motion",
+  "motionUnknown": "Motion unknown",
+  "motionStationary": "Stationary",
+  "motionMoving": "Moving",
+  "motionSweeping": "Sweeping",
+  "motionWideSweeping": "Wide sweep",
+  "motionLookingAhead": "Looking ahead",
+  "sweepWidth": "Sweep width",
+  "sweepBaseline": "Baseline",
+  "sweepWideThreshold": "Wide threshold",
+  "sweepHeading": "Heading",
+  "sweepGyro": "Gyro",
+  "sweepOffset": "Sweep offset",
+  "sweepLastStroke": "Last stroke",
+  "strokeValid": "valid",
+  "strokeInvalid": "invalid",
+  "imuSamples": "IMU samples",
+  "imuGaps": "IMU gaps",
+  "sweepWide": "Sweep wide",
+  "sweepWideNote": "Simulates a wide sweep to trigger Look ahead.",
+  "testBed": "Phone test bed",
+  "testBedNote": "Changes here pause guidance. Tap Start to resume. Thresholds stay provisional until measured on hardware.",
+  "inferenceTime": "Last inference",
+  "inferenceError": "Inference error",
+  "runBenchmark": "Benchmark selected model",
+  "benchmarkRunning": "Benchmark running…",
+  "copyReport": "Copy benchmark report",
+  "cameraSource": "Camera source",
+  "espCamera": "ESP32-CAM",
+  "phoneCamera": "Phone camera",
+  "phoneCameraError": "Camera error. Retry by selecting the camera source again.",
+  "lookAheadAction": "Look ahead",
+  "lookAheadManualNote": "Hold the cane straight ahead. Left and right are relative to the camera.",
+  "lookAheadUnavailable": "Look ahead needs guidance, Standard or Full voice, and Look ahead turned on. Wait 8 seconds between tries.",
+  "lookAheadDetailUnavailable": "The detail picture was unavailable. Nothing further ahead was checked.",
+  "lookAheadUnavailableEvent": "Look-ahead unavailable",
+  "fieldUnknown": "{zone}: no obstacle recognized; ground unchecked.",
+  "@fieldUnknown": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "notSet": "Not set",
+  "voiceOff": "Spoken alerts off",
+  "nameObjectsShort": "Named objects",
+  "namedCount": "{on} of {total}",
+  "@namedCount": {
+    "placeholders": {
+      "on": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsGroupGuidance": "Guidance",
+  "settingsGroupSafety": "Safety and cane",
+  "fallCountdown": "Fall {time}",
+  "@fallCountdown": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldAllStop": "Stop vibration requested on all three pad motors.",
+  "groundUncheckedNote": "Ground unchecked."
+}
