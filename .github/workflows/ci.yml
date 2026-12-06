@@ -21,6 +21,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Explicit path flakes bypass the runner’s Git reader for SHA-256 repositories.
 jobs:
   host:
     name: Host validation
@@ -32,9 +33,9 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Toolchain
-        run: nix develop --command just doctor
+        run: nix develop path:. --command just doctor
       - name: Validate (sanitizers on)
-        run: nix develop --command just validate --keep-going
+        run: nix develop path:. --command just validate --keep-going
       - name: Upload reports and logs
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -56,9 +57,9 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Install pinned Arduino cores and libraries
-        run: nix develop .#firmware --command python3 firmware/scripts/build.py --install --camera
+        run: nix develop path:.#firmware --command python3 firmware/scripts/build.py --install --camera
       - name: Compile all boards
-        run: nix develop .#firmware --command just boards --keep-going
+        run: nix develop path:.#firmware --command just boards --keep-going
       - name: Upload reports and logs
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -80,7 +81,7 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Build APK
-        run: nix develop .#android --command just build-android
+        run: nix develop path:.#android --command just build-android
       - name: Upload APK, reports and logs
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
