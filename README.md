@@ -18,7 +18,7 @@ Two small boards on the cane connect to a phone. The phone detects obstacles loc
 
 ## Demo
 
-https://github.com/user-attachments/assets/0fe0c985-6cf3-4611-b8d4-0f0555e95466
+https://github.com/user-attachments/assets/ce1fee60-0c77-4605-8fa5-b22960ab4877
 
 ## What you get
 
