@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "family": "Indoor EfficientDet-D0 with close-range distance head, 15 classes (SUN RGB-D), FP16",
-  "source": "https://huggingface.co/datasets/IoTSmartCane/smart-cane-sidewalk-data/tree/main/exports_indoor (private), uploaded 2026-11-27",
+  "source": "https://huggingface.co/Kim9999/smart-cane-effdet-d0/tree/main/exports_indoor",
   "sha256": {
     "smart_cane_indoor_effdet_d0_fp16.tflite": "ad501d7b6a5dca622607a1c86bda4a364b5490919381c598307360e21ced2e35",
     "indoor_metadata.json": "2248300825cd08114a13240468a0a27d5046cc57488225ed697adb77a086d452"
