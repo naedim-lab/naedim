@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "family": "Sidewalk EfficientDet-D0 with distance head, 29 classes, FP16",
-  "source": "https://huggingface.co/datasets/IoTSmartCane/smart-cane-sidewalk-data/tree/main/exports (private)",
+  "source": "https://huggingface.co/Kim9999/smart-cane-effdet-d0/tree/main/exports",
   "sha256": {
     "smart_cane_effdet_d0_dist_fp16.tflite": "863190af907d2600a887733f6631556bb201305f5ad654fff9aac2f73ef36e26",
     "sidewalk_metadata.json": "762fa61fa142528ad143bcf6bcdae0e3ba7157487ae69c22b1e063be56a86b30"
